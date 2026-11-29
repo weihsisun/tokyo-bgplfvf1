@@ -274,6 +274,7 @@ body.editing .fab{background:var(--green)}
 <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9C10 5 6 5 7 8M12 9c2-4 6-4 5-1"/></symbol>
 <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V4.5h6V7M9 11v5M15 11v5"/></symbol>
 <symbol id="i-pass" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
@@ -290,7 +291,7 @@ body.editing .fab{background:var(--green)}
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/><path d="M8 29 L17 15 h6 L32 29Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M17 15h6l3 5-3-1-3 2-3-2-3 1z" fill="#fff" stroke="#3E3A39" stroke-width="2.4" stroke-linejoin="round"/></svg>
     <span>東京旅日記</span></a>
   <div class="links" id="links">
-    <a href="#home">首頁</a><a href="#flight">航班</a><a href="#days">行程</a><a href="#todo">待辦</a><a href="#stay">住宿</a><a href="#prep">出發前</a><a href="#pack">行李</a>
+    <a href="#home">首頁</a><a href="#flight">航班</a><a href="#days">行程</a><a href="#todo">待辦</a><a href="#stay">住宿</a><a href="#prep">出發前</a><a href="#pack">行李</a><a href="#gift">伴手禮</a>
   </div>
 </div></nav>
 <div class="edit-bar edit-only" role="status">編輯模式：點虛線框的文字就能修改，會自動儲存</div>
@@ -420,9 +421,25 @@ body.editing .fab{background:var(--green)}
       <circle cx="22" cy="74" r="3.5" fill="#3E3A39"/><circle cx="68" cy="74" r="3.5" fill="#3E3A39"/>
     </g></svg>
     <div class="prog-r" id="packTotal"></div>
-    <button class="ghost" data-act="uncheck-pack">全部取消勾選</button>
+    <button class="ghost" data-act="uncheck" data-p="pack">全部取消勾選</button>
   </div>
   <div class="grid" id="packBox"></div>
+</section>
+
+<section id="gift">
+  <h2 class="sec"><span class="bd coral"><svg class="ic"><use href="#i-gift"/></svg></span>伴手禮清單</h2>
+  <div class="pack-top">
+    <svg viewBox="0 0 90 80" aria-hidden="true"><g class="wiggle" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M45 28C38 14 24 14 28 26M45 28c7-14 21-14 17-2" fill="#F6D27A"/>
+      <rect x="14" y="40" width="62" height="34" rx="6" fill="#F2A497"/>
+      <rect x="10" y="28" width="70" height="14" rx="5" fill="#F2A497"/>
+      <path d="M38 28h14v46H38z" fill="#F6D27A"/>
+      <circle cx="26" cy="58" r="3" fill="#fff" stroke-width="2"/><circle cx="64" cy="56" r="3" fill="#fff" stroke-width="2"/>
+    </g></svg>
+    <div class="prog-r" id="giftTotal"></div>
+    <button class="ghost" data-act="uncheck" data-p="gift">全部取消勾選</button>
+  </div>
+  <div class="grid" id="giftBox"></div>
 </section>
 </main>
 
@@ -463,7 +480,7 @@ body.editing .fab{background:var(--green)}
 {
 const KEY='tokyo-trip-2026', UIKEY='tokyo-trip-2026-ui';
 const I=(time,title,mode,modeNote,note,must)=>({time,title,mode,modeNote,note,must:!!must});
-const VER=9;
+const VER=10;
 const D0={isSample:false,ver:VER,
  trip:{place:'日本・東京',title:'東京冬日小旅行',sub:'淺草、富士山、NTCIR-19 研討會與澀谷的 6 天',start:'2026-12-06',end:'2026-12-11',depart:'2026-12-06T02:30'},
  flights:[
@@ -517,7 +534,7 @@ const D0={isSample:false,ver:VER,
    I('18:30','前往成田機場 第三航廈','train','JR 御茶之水 → 上野，轉京成 Skyliner','提早 2.5 小時到機場'),
    I('22:25','起飛回台灣','plane','','12/12 01:30 抵達桃園')]}],
  hotels:[{name:'春5GWifi TokyoDome皇居1km～RoofGarden 上野秋葉原銀座東京2km～都心',nights:'12/6 – 12/11・5 晚',in:'12/6 15:00–16:00',out:'12/11',addr:'東京都千代田区神田神保町1-32-8',station:'神保町站、御茶之水站 步行約 5–10 分',phone:'',pnr:'',note:'入住時間 15:00–16:00 已獲住宿確認\n1 房 1 衛、可住 3 人，有露台和 Wi-Fi\n地址取自訂房網站，請與確認信核對'}],
- todo:['上傳海報 PDF（截止 11/28 台灣 19:59）','確認海報 A0 自印或請大會代印','IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報','確認住宿地址與入住方式','預約新宿 → 河口湖高速巴士','預約 SHIBUYA SKY 時段票','查丸之內燈飾期間','列伴手禮清單'].map(t=>({t,done:false})),
+ todo:['上傳海報 PDF（截止 11/28 台灣 19:59）','確認海報 A0 自印或請大會代印','IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報','確認住宿地址與入住方式','預約新宿 → 河口湖高速巴士','預約 SHIBUYA SKY 時段票','查丸之內燈飾期間'].map(t=>({t,done:false})),
  prep:['確認護照效期（建議 6 個月以上）','填寫 Visit Japan Web','購買旅遊平安險','換日圓','買 eSIM 或網卡','下載離線地圖、轉乘 App','完成 NTCIR-19 註冊（一般註冊至 11/30）','線上報到、選座位','開通信用卡海外交易'].map(t=>({t,done:false})),
  pack:[
   ['證件・錢包',['護照','電子機票','日圓現金','信用卡','西瓜卡 Suica']],
@@ -525,7 +542,12 @@ const D0={isSample:false,ver:VER,
   ['電子用品',['手機・充電線','行動電源（只能隨身帶上機）','耳機','相機']],
   ['盥洗・藥品',['牙刷牙膏','保養品・護唇膏','常備藥','口罩']],
   ['研討會',['筆電・充電器','A0 海報（圖筒）','簡報備份 USB','名片','註冊確認信','學生證（學生註冊必帶）']],
-  ['其他',['摺疊傘','環保購物袋','暖暖包']]].map(([name,a])=>({name,items:a.map(t=>({t,done:false}))}))
+  ['其他',['摺疊傘','環保購物袋','暖暖包']]].map(([name,a])=>({name,items:a.map(t=>({t,done:false}))})),
+ gift:[
+  ['家人',['東京香蕉（東京車站就買得到）','藥妝（先問大家要什麼）']],
+  ['實驗室・教授',['個別包裝的點心，方便分送']],
+  ['朋友',[]],
+  ['自己',['Pomme d\'amour 蘋果糖（12/11）','神保町舊書店的小東西']]].map(([name,a])=>({name,items:a.map(t=>({t,done:false}))}))
 };
 const MODES={train:['電車','mizu','i-train'],metro:['地鐵','mizu','i-metro'],bus:['巴士','yellow','i-bus'],walk:['步行','green','i-walk'],taxi:['計程車','yellow','i-taxi'],plane:['飛機','coral','i-plane'],boat:['船','mizu','i-boat'],none:['不需交通','','']};
 const WD='日一二三四五六';
@@ -543,7 +565,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
 let S, editing=false, cur=0, undoFn=null, canStore=true;
 function normalize(){
-  for(const k of ['flights','days','hotels','todo','prep','pack']) if(!Array.isArray(S[k])) S[k]=[];
+  for(const k of ['flights','days','hotels','todo','prep','pack','gift']) if(!Array.isArray(S[k])) S[k]=[];
   S.trip=S.trip||{};
   S.days.forEach(d=>{if(!Array.isArray(d.items))d.items=[]});
   S.pack.forEach(g=>{if(!Array.isArray(g.items))g.items=[]});
@@ -574,7 +596,8 @@ function migrate(d){
   if(d.ver<6){d.isSample=false;d.ver=6}
   if(d.ver<7){(d.flights||[]).forEach(f=>{if((f.pax||'').includes('：'))f.pax='3 位成人'});(d.hotels||[]).forEach(x=>{if(/^\d{10}$/.test(x.pnr||''))x.pnr=''});d.ver=7}
   if(d.ver<8){if(Array.isArray(d.days)){const i=d.days.findIndex(x=>x.date==='2026-12-11');const n=clone(D0.days.find(x=>x.date==='2026-12-11'));if(i>=0)d.days[i]=n;else d.days.push(n)}d.ver=8}
-  if(d.ver<9){if(Array.isArray(d.days)){const i=d.days.findIndex(x=>x.date==='2026-12-10');if(i>=0)d.days[i]=clone(D0.days.find(x=>x.date==='2026-12-10'))}if(Array.isArray(d.todo)){const j=d.todo.findIndex(x=>x.t==='確認 FinArg-3 海報在哪一天（12/9 或 12/10）');if(j>=0)d.todo[j]={t:'IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報',done:false}}d.ver=9}
+  if(d.ver<9){if(Array.isArray(d.days)){const i=d.days.findIndex(x=>x.date==='2026-12-10');if(i>=0)d.days[i]=clone(D0.days.find(x=>x.date==='2026-12-10'))}if(Array.isArray(d.todo)){const j=d.todo.findIndex(x=>x.t==='確認 FinArg-3 海報在哪一天（12/9 或 12/10）');if(j>=0){const t='IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報';if(d.todo.some(x=>x.t===t))d.todo.splice(j,1);else d.todo[j]={t,done:false}}}d.ver=9}
+  if(d.ver<10){if(!Array.isArray(d.gift)||!d.gift.length)d.gift=clone(D0.gift);if(Array.isArray(d.todo))d.todo=d.todo.filter(x=>x.done||x.t!=='列伴手禮清單');d.ver=10}
   return d;
 }
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.trip){migrate(d);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}return d}}}catch(e){canStore=false}return clone(D0)}
@@ -701,12 +724,14 @@ function list(k){const a=get(k)||[];return `
   <div class="prog-r" data-prog="${k}">${prog(a)}</div>
   <ul class="cl">${a.map((x,i)=>`<li class="ci"><label><input type="checkbox" data-k="${k}.${i}.done" ${x.done?'checked':''}><span class="box">${ic('i-check')}</span>${ed(`${k}.${i}.t`,'項目')}</label><button class="x edit-only" data-act="del-check" data-p="${k}" data-i="${i}" aria-label="刪除項目">${ic('i-x')}</button></li>`).join('')}</ul>
   <form class="add-row" data-add="${k}"><input type="text" placeholder="新增項目…" aria-label="新增項目" enterkeyhint="done"><button aria-label="新增">${ic('i-plus')}</button></form>`}
-function packTotal(){put($('#packTotal'),prog(S.pack.flatMap(g=>g.items)))}
+function packTotal(){put($('#packTotal'),prog(S.pack.flatMap(g=>g.items)));put($('#giftTotal'),prog(S.gift.flatMap(g=>g.items)))}
+const groups=(k,label)=>{const c=['coral','yellow','mizu','green'];return get(k).map((g,i)=>`<div class="card chk"><div class="grp-h"><span class="dot ${c[i%4]}"></span><h3>${ed(`${k}.${i}.name`,'分類名稱')}</h3><button class="x edit-only" data-act="del-group" data-p="${k}" data-i="${i}" aria-label="刪除分類">${ic('i-x')}</button></div>${list(`${k}.${i}.items`)}</div>`).join('')+`<button class="btn add edit-only" data-act="add-group" data-p="${k}">${ic('i-plus')}${label}</button>`}
 function renderLists(){
   put($('#todoBox'),`<div class="card chk">${list('todo')}</div>`);
   put($('#prepBox'),`<div class="card chk">${list('prep')}</div>`);
   const c=['coral','yellow','mizu','green'];
-  put($('#packBox'),S.pack.map((g,i)=>`<div class="card chk"><div class="grp-h"><span class="dot ${c[i%4]}"></span><h3>${ed(`pack.${i}.name`,'分類名稱')}</h3><button class="x edit-only" data-act="del-group" data-i="${i}" aria-label="刪除分類">${ic('i-x')}</button></div>${list(`pack.${i}.items`)}</div>`).join('')+`<button class="btn add edit-only" data-act="add-group">${ic('i-plus')}新增行李分類</button>`);
+  put($('#packBox'),groups('pack','新增行李分類'));
+  put($('#giftBox'),groups('gift','新增送禮對象'));
   packTotal();
 }
 function renderAll(){renderHero();tick();renderFlights();if(cur>=S.days.length)cur=Math.max(0,S.days.length-1);renderTabs();renderPanel(false);renderHotels();renderLists()}
@@ -749,9 +774,9 @@ document.addEventListener('click',e=>{
    case 'add-hotel':S.hotels.push({name:''});save();renderHotels();break;
    case 'del-hotel':withUndo('已刪除住宿',()=>S.hotels.splice(i,1));break;
    case 'del-check':withUndo('已刪除項目',()=>get(b.dataset.p).splice(i,1));break;
-   case 'add-group':S.pack.push({name:'新分類',items:[]});save();renderLists();break;
-   case 'del-group':withUndo('已刪除分類',()=>S.pack.splice(i,1));break;
-   case 'uncheck-pack':withUndo('已取消全部勾選',()=>S.pack.forEach(g=>g.items.forEach(x=>x.done=false)));break;
+   case 'add-group':get(b.dataset.p).push({name:'新分類',items:[]});save();renderLists();break;
+   case 'del-group':withUndo('已刪除分類',()=>get(b.dataset.p).splice(i,1));break;
+   case 'uncheck':withUndo('已取消全部勾選',()=>get(b.dataset.p).forEach(g=>g.items.forEach(x=>x.done=false)));break;
    case 'undo':if(undoFn){undoFn();undoFn=null;$('#toast').classList.remove('show')}break;
    case 'copy':{const txt=JSON.stringify(S);try{navigator.clipboard.writeText(txt).then(()=>toast('已複製備份，可以貼到記事本或傳給 Claude'),()=>openSheet(txt))}catch(err){openSheet(txt)}break}
    case 'import-open':openSheet(null);break;
