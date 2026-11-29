@@ -480,7 +480,7 @@ body.editing .fab{background:var(--green)}
 {
 const KEY='tokyo-trip-2026', UIKEY='tokyo-trip-2026-ui';
 const I=(time,title,mode,modeNote,note,must)=>({time,title,mode,modeNote,note,must:!!must});
-const VER=10;
+const VER=11;
 const D0={isSample:false,ver:VER,
  trip:{place:'日本・東京',title:'東京冬日小旅行',sub:'淺草、富士山、NTCIR-19 研討會與澀谷的 6 天',start:'2026-12-06',end:'2026-12-11',depart:'2026-12-06T02:30'},
  flights:[
@@ -525,16 +525,17 @@ const D0={isSample:false,ver:VER,
    I('13:00','閉幕・頒獎典禮','walk','','',1),
    I('14:00','EVIA 2026 Workshop','walk','','衛星研討會，到 17:00'),
    I('18:00','東京車站・丸之內燈飾','metro','東西線 竹橋 → 大手町','出發前確認今年燈飾期間')]},
-  {date:'2026-12-11',title:'蘋果糖・澀谷・回家',items:[
+  {date:'2026-12-11',title:'燒肉・蘋果糖・澀谷・回家',items:[
    I('10:00','退房','walk','','先確認能不能寄放行李，不行就用車站置物櫃'),
    I('10:30','秋葉原','train','JR 御茶之水 → 秋葉原 1 站',''),
-   I('13:00','Pomme d\'amour Tokyo 蘋果糖','metro','丸之內線 → 新宿三丁目 C7 出口','日本第一家蘋果糖專賣店，13:00 開門\n店在 KI 大樓 2 樓，招牌不明顯\n不定休，出發前看 X @pomme_shinjuku',1),
+   I('11:30','午餐：肉屋橫丁 秋葉原店','walk','秋葉原站步行約 1 分','和牛燒肉吃到飽，BiTO AKIBA 3 樓\n平日午餐 11:30 開始，建議先訂位',1),
+   I('13:30','Pomme d\'amour Tokyo 蘋果糖','metro','JR 秋葉原 → 御茶之水，轉丸之內線 → 新宿三丁目 C7 出口','日本第一家蘋果糖專賣店，13:00–18:00\n店在 KI 大樓 2 樓，招牌不明顯\n不定休，出發前看 X @pomme_shinjuku',1),
    I('15:00','SHIBUYA SKY','metro','副都心線 新宿三丁目 → 澀谷','預約日落前的時段，需事先購票',1),
    I('17:00','回住宿取行李','train','',''),
    I('18:30','前往成田機場 第三航廈','train','JR 御茶之水 → 上野，轉京成 Skyliner','提早 2.5 小時到機場'),
    I('22:25','起飛回台灣','plane','','12/12 01:30 抵達桃園')]}],
  hotels:[{name:'春5GWifi TokyoDome皇居1km～RoofGarden 上野秋葉原銀座東京2km～都心',nights:'12/6 – 12/11・5 晚',in:'12/6 15:00–16:00',out:'12/11',addr:'東京都千代田区神田神保町1-32-8',station:'神保町站、御茶之水站 步行約 5–10 分',phone:'',pnr:'',note:'入住時間 15:00–16:00 已獲住宿確認\n1 房 1 衛、可住 3 人，有露台和 Wi-Fi\n地址取自訂房網站，請與確認信核對'}],
- todo:['上傳海報 PDF（截止 11/28 台灣 19:59）','確認海報 A0 自印或請大會代印','IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報','確認住宿地址與入住方式','預約新宿 → 河口湖高速巴士','預約 SHIBUYA SKY 時段票','查丸之內燈飾期間'].map(t=>({t,done:false})),
+ todo:['上傳海報 PDF（截止 11/28 台灣 19:59）','確認海報 A0 自印或請大會代印','IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報','確認住宿地址與入住方式','預約新宿 → 河口湖高速巴士','預約 SHIBUYA SKY 時段票','預約肉屋橫丁 秋葉原店（12/11 午餐）','查丸之內燈飾期間'].map(t=>({t,done:false})),
  prep:['確認護照效期（建議 6 個月以上）','填寫 Visit Japan Web','購買旅遊平安險','換日圓','買 eSIM 或網卡','下載離線地圖、轉乘 App','完成 NTCIR-19 註冊（一般註冊至 11/30）','線上報到、選座位','開通信用卡海外交易'].map(t=>({t,done:false})),
  pack:[
   ['證件・錢包',['護照','電子機票','日圓現金','信用卡','西瓜卡 Suica']],
@@ -598,6 +599,7 @@ function migrate(d){
   if(d.ver<8){if(Array.isArray(d.days)){const i=d.days.findIndex(x=>x.date==='2026-12-11');const n=clone(D0.days.find(x=>x.date==='2026-12-11'));if(i>=0)d.days[i]=n;else d.days.push(n)}d.ver=8}
   if(d.ver<9){if(Array.isArray(d.days)){const i=d.days.findIndex(x=>x.date==='2026-12-10');if(i>=0)d.days[i]=clone(D0.days.find(x=>x.date==='2026-12-10'))}if(Array.isArray(d.todo)){const j=d.todo.findIndex(x=>x.t==='確認 FinArg-3 海報在哪一天（12/9 或 12/10）');if(j>=0){const t='IMNTPU 海報在 12/10 午餐時段，確認誰負責顧海報';if(d.todo.some(x=>x.t===t))d.todo.splice(j,1);else d.todo[j]={t,done:false}}}d.ver=9}
   if(d.ver<10){if(!Array.isArray(d.gift)||!d.gift.length)d.gift=clone(D0.gift);if(Array.isArray(d.todo))d.todo=d.todo.filter(x=>x.done||x.t!=='列伴手禮清單');d.ver=10}
+  if(d.ver<11){if(Array.isArray(d.days)){const i=d.days.findIndex(x=>x.date==='2026-12-11');if(i>=0)d.days[i]=clone(D0.days.find(x=>x.date==='2026-12-11'))}if(Array.isArray(d.todo)&&!d.todo.some(x=>x.t.includes('肉屋橫丁')))d.todo.push({t:'預約肉屋橫丁 秋葉原店（12/11 午餐）',done:false});d.ver=11}
   return d;
 }
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.trip){migrate(d);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}return d}}}catch(e){canStore=false}return clone(D0)}
